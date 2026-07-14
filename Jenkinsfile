@@ -11,6 +11,9 @@ pipeline {
 
         stage('2. Biên dịch (Build)') {
             steps {
+                echo 'Kiểm tra đường dẫn Maven đang dùng:'
+                sh 'which mvn'
+                sh 'ls -l $(which mvn)'
                 echo 'Đang tiến hành biên dịch dự án Maven...'
                 sh 'mvn -B -DskipTests clean package'
             }
